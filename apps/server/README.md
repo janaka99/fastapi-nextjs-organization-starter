@@ -1,6 +1,6 @@
-# 🤖 Agentic AI Starter — FastAPI + LangGraph
+# 🤖 FastAPI Backend Starter
 
-A production-ready starter kit for building AI agents with FastAPI and LangGraph. Handles all the boilerplate — logging, config, error handling, middleware — so you can focus entirely on building agents.
+A production-ready starter kit for building robust backends with FastAPI. Handles all the boilerplate — logging, config, error handling, middleware — so you can focus entirely on building your application.
 
 ---
 

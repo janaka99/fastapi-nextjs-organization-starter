@@ -16,7 +16,7 @@ export default async function Home() {
 
   return (
     <main style={{ padding: "3rem", fontFamily: "sans-serif" }}>
-      <h1>Support Agent Platform</h1>
+      <h1>FastAPI + Next.js Starter</h1>
       <p>Client is running. API status: {apiStatus}</p>
       <p>
         <a href="/login">Log in</a> · <a href="/signup">Sign up</a>{" "}

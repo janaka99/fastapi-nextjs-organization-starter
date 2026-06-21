@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Support Agent Platform",
-  description: "AI-powered support agent platform",
+  title: "FastAPI + Next.js Starter",
+  description: "Full-stack organization boilerplate",
 };
 
 export default function RootLayout({
