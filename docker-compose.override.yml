@@ -1,0 +1,39 @@
+# Auto-merged on top of docker-compose.yml by `docker compose up` (no flag
+# needed locally). This file is what makes local dev actually pleasant:
+# it bind-mounts your source code into the containers so edits on your
+# host machine are reflected immediately, without rebuilding the image.
+#
+# This file should NOT be used in production — see docker-compose.prod.yml
+# (added in Part E) for the production equivalent.
+
+services:
+  server:
+    volumes:
+      - ./apps/server:/app
+    ports:
+      - "8000:8000" # direct access for API debugging/Swagger docs, bypassing nginx
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+      ]
+
+  client:
+    volumes:
+      - ./apps/client:/app
+      - /app/node_modules # anonymous volume: keeps container's node_modules isolated from host
+      - /app/.next        # anonymous volume: keeps Next.js build cache inside container
+    ports:
+      - "3000:3000" # direct access, bypassing nginx
+    # Use --webpack instead of Turbopack (the Next.js 16 default).
+    # Turbopack uses inotify which does NOT work on Docker Desktop Windows
+    # because the 9p bridge never delivers inotify events to the Linux kernel.
+    # Webpack's poll-based watcher (configured in next.config.ts) works fine.
+    command: ["npm", "run", "dev", "--", "--webpack"]
+    environment:
+      - WATCHPACK_POLLING=true # belt-and-suspenders: ensures Webpack watchpack layer also polls
